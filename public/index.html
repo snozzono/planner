@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>📚 Planner</h1>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Agregar tarea</h2>
+
+      <input id="name" placeholder="Nombre">
+
+      <label>Horas: <span id="hoursVal">0</span>h</label>
+      <input id="hours" type="range" min="0" max="120" value="0" oninput="updateSlider('hours')">
+
+      <label>Ansiedad: <span id="anxietyVal">0</span></label>
+      <input id="anxiety" type="range" min="0" max="100" value="0" oninput="updateSlider('anxiety')">
+
+      <input id="deadline" type="datetime-local">
+
+      <button onclick="addTask()">Agregar tarea</button>
+    </div>
+
+    <div class="card">
+      <h2>Tareas</h2>
+      <div id="taskList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Tiempo disponible</h2>
+
+      <label>Horas disponibles: <span id="availableVal">0</span>h</label>
+      <input id="available" type="range" min="0" max="24" value="0" oninput="updateSlider('available')">
+
+      <button onclick="calculate()">Generar plan</button>
+    </div>
+
+    <div class="card">
+      <h2>Plan de hoy</h2>
+      <ul id="result"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Tests</h2>
+      <button onclick="runTests()">Generar tareas test</button>
+      <pre id="testOutput"></pre>
+    </div>
+
+  </div>
+
+  <script src="scheduler.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
